@@ -1,0 +1,40 @@
+<svg width="430" height="195" viewBox="0 0 430 195" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Solleam GitHub Stats">
+  <defs>
+    <linearGradient id="statsBg" x1="0" y1="0" x2="430" y2="195" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b101d"/>
+      <stop offset="100%" stop-color="#151b31"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00f5d4"/>
+      <stop offset="100%" stop-color="#c77dff"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="428" height="193" rx="14" fill="url(#statsBg)" stroke="#24314d" stroke-width="1.5"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="24" y="34" font-size="15.5" font-weight="700" fill="#00f5d4">Solleam&apos;s GitHub Stats</text>
+    <line x1="24" y1="44" x2="406" y2="44" stroke="#1e293b" stroke-width="1"/>
+    
+    <circle cx="30" cy="62" r="3.5" fill="#ffbe0b"/>
+    <text x="44" y="66" font-size="12.5" font-weight="500" fill="#cbd5e1">Total Stars Earned:</text>
+    <text x="255" y="66" text-anchor="end" font-size="13" font-weight="700" fill="#f8fafc">0</text>
+    <circle cx="30" cy="87" r="3.5" fill="#00f5d4"/>
+    <text x="44" y="91" font-size="12.5" font-weight="500" fill="#cbd5e1">Total Commits (1y):</text>
+    <text x="255" y="91" text-anchor="end" font-size="13" font-weight="700" fill="#f8fafc">78</text>
+    <circle cx="30" cy="112" r="3.5" fill="#c77dff"/>
+    <text x="44" y="116" font-size="12.5" font-weight="500" fill="#cbd5e1">Total PRs:</text>
+    <text x="255" y="116" text-anchor="end" font-size="13" font-weight="700" fill="#f8fafc">0</text>
+    <circle cx="30" cy="137" r="3.5" fill="#ff6b6b"/>
+    <text x="44" y="141" font-size="12.5" font-weight="500" fill="#cbd5e1">Total Issues:</text>
+    <text x="255" y="141" text-anchor="end" font-size="13" font-weight="700" fill="#f8fafc">0</text>
+    <circle cx="30" cy="162" r="3.5" fill="#39d353"/>
+    <text x="44" y="166" font-size="12.5" font-weight="500" fill="#cbd5e1">Contributed Repos:</text>
+    <text x="255" y="166" text-anchor="end" font-size="13" font-weight="700" fill="#f8fafc">1</text>
+    <g transform="translate(344, 114)">
+      <circle cx="0" cy="0" r="38.0" stroke="#1e293b" stroke-width="7" fill="#0d1322"/>
+      <circle cx="0" cy="0" r="38.0" stroke="url(#ringGrad)" stroke-width="7" stroke-linecap="round"
+        stroke-dasharray="100.3 238.8" transform="rotate(-90)" fill="none"/>
+      <text x="0" y="7" text-anchor="middle" font-size="22" font-weight="800" fill="#f8fafc">B</text>
+      <text x="0" y="54" text-anchor="middle" font-size="10" fill="#64748b">RANK</text>
+    </g>
+  </g>
+</svg>

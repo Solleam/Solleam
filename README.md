@@ -66,11 +66,11 @@
 
 <div align="center">
   <p>
-    <img height="185" src="https://github-readme-stats.vercel.app/api?username=Solleam&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0b101d&title_color=00f5d4&icon_color=c77dff&text_color=e2e8f0&include_all_commits=true&count_private=true" alt="Solleam GitHub Stats" />
-    <img height="185" src="https://streak-stats.demolab.com/?user=Solleam&theme=tokyonight&hide_border=true&background=0B101D&stroke=24314D&ring=00F5D4&fire=FF6B6B&currStreakLabel=00F5D4&sideLabels=E2E8F0&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=7D8DA6" alt="Solleam GitHub Streak" />
+    <img width="49%" src="./assets/github-stats.svg" alt="Solleam GitHub Stats" />
+    <img width="49%" src="./assets/top-langs.svg" alt="Solleam Top Languages" />
   </p>
   <p>
-    <img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Solleam&layout=compact&theme=tokyonight&hide_border=true&bg_color=0b101d&title_color=00f5d4&text_color=e2e8f0&langs_count=8" alt="Solleam Top Languages" />
+    <img height="185" src="https://streak-stats.demolab.com/?user=Solleam&theme=tokyonight&hide_border=true&background=0B101D&stroke=24314D&ring=00F5D4&fire=FF6B6B&currStreakLabel=00F5D4&sideLabels=E2E8F0&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=7D8DA6" alt="Solleam GitHub Streak" />
   </p>
 </div>
 
@@ -79,7 +79,7 @@
 ## 📈 每日提交曲线 · 31-Day Contribution Activity
 
 <div align="center">
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=Solleam&bg_color=0b101d&color=00f5d4&line=c77dff&point=ffffff&area=true&area_color=7b2cbf&hide_border=true&custom_title=Solleam%27s%20Daily%20Commit%20Activity" alt="Solleam Daily Commit Graph" />
+  <img width="100%" src="./assets/activity-graph.svg" alt="Solleam Daily Commit Graph" />
 </div>
 
 ---
@@ -90,7 +90,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/github-snake-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/github-snake.svg" />
-    <img alt="GitHub Contribution Snake" src="./assets/github-snake-dark.svg" width="100%" />
+    <img alt="GitHub Contribution Snake" src="./assets/github-snake-dark.svg" />
   </picture>
 </div>
 
@@ -99,7 +99,7 @@
 ## 🏆 成就奖杯 · GitHub Trophies
 
 <div align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=Solleam&theme=tokyonight&no-frame=true&no-bg=true&margin-w=12&margin-h=12&column=6" alt="Solleam GitHub Trophies" />
+  <img width="100%" src="./assets/trophies.svg" alt="Solleam GitHub Trophies" />
 </div>
 
 ---

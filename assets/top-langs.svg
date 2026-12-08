@@ -1,0 +1,24 @@
+<svg width="430" height="195" viewBox="0 0 430 195" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Most Used Languages">
+  <defs>
+    <linearGradient id="langBg" x1="0" y1="0" x2="430" y2="195" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b101d"/>
+      <stop offset="100%" stop-color="#151b31"/>
+    </linearGradient>
+    <clipPath id="topLangBarClip">
+      <rect x="0" y="0" width="382" height="11" rx="5.5"/>
+    </clipPath>
+  </defs>
+  <rect x="1" y="1" width="428" height="193" rx="14" fill="url(#langBg)" stroke="#24314d" stroke-width="1.5"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="24" y="34" font-size="15.5" font-weight="700" fill="#00f5d4">Most Used Languages</text>
+    <text x="406" y="34" text-anchor="end" font-size="11" fill="#7d8da6">1 public repos</text>
+    <g transform="translate(24, 54)" clip-path="url(#topLangBarClip)">
+      <rect x="0" y="0" width="382" height="11" fill="#1e293b"/>
+      <rect x="0.0" y="0" width="382.0" height="11" fill="#00f5d4"/>
+    </g>
+    
+    <circle cx="28" cy="91" r="4.5" fill="#00f5d4"/>
+    <text x="39" y="95" font-size="12" fill="#e2e8f0">Markdown</text>
+    <text x="200" y="95" text-anchor="end" font-size="11.5" fill="#7d8da6">100.0%</text>
+  </g>
+</svg>

@@ -1,0 +1,5 @@
+<svg width="880" height="140" viewBox="0 0 880 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub Contribution Snake Placeholder">
+  <rect x="1" y="1" width="878" height="138" rx="14" fill="#0d1117" stroke="#24314d" stroke-width="1.5"/>
+  <text x="440" y="64" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#00f5d4">🐍 Contribution Snake Animation Ready</text>
+  <text x="440" y="90" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#8b9bb4">Push to GitHub to trigger Actions and generate your live contribution snake SVG</text>
+</svg>

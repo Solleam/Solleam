@@ -45,9 +45,11 @@ class UpdateProfileTests(unittest.TestCase):
         self.assertEqual(current, 3)
         self.assertEqual(longest, 4)
 
-    def test_render_svg_is_valid_xml_and_escapes_special_chars(self) -> None:
+    def test_render_all_svgs_valid_xml_and_byte_weighted_langs(self) -> None:
         user = up.default_seed_user("Solleam", self.now)
         user["bio"] = "AI & Full-Stack <Dev> \"2026\""
+        user["pullRequests"] = {"totalCount": 12}
+        user["issues"] = {"totalCount": 4}
         user["repositories"]["nodes"] = [
             {
                 "name": "awesome-app",
@@ -58,6 +60,12 @@ class UpdateProfileTests(unittest.TestCase):
                 "pushedAt": "2026-12-08T10:00:00Z",
                 "isPrivate": False,
                 "primaryLanguage": {"name": "TypeScript", "color": "#3178c6"},
+                "languages": {
+                    "edges": [
+                        {"size": 7500, "node": {"name": "TypeScript", "color": "#3178c6"}},
+                        {"size": 2500, "node": {"name": "Python", "color": "#3572A5"}},
+                    ]
+                },
             },
             {
                 "name": "secret-repo",
@@ -67,16 +75,27 @@ class UpdateProfileTests(unittest.TestCase):
                 "forkCount": 0,
                 "pushedAt": "2026-12-08T10:00:00Z",
                 "isPrivate": True,
-                "primaryLanguage": {"name": "Python", "color": "#3572A5"},
+                "primaryLanguage": {"name": "Go", "color": "#00ADD8"},
+                "languages": {"edges": []},
             },
         ]
         metrics = up.compute_metrics(user, self.now)
         self.assertEqual(metrics["total_stars"], 42)
         self.assertEqual(len(metrics["recent_repos"]), 1)
+        self.assertEqual(metrics["top_langs"][0]["name"], "TypeScript")
+        self.assertEqual(metrics["top_langs"][0]["pct"], 75.0)
+        self.assertEqual(len(metrics["last_31_days"]), 31)
 
-        svg = up.render_daily_status_svg(metrics)
-        root = ET.fromstring(svg)
-        self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
+        for renderer in (
+            up.render_daily_status_svg,
+            up.render_github_stats_svg,
+            up.render_top_langs_svg,
+            up.render_activity_graph_svg,
+            up.render_trophies_svg,
+        ):
+            svg = renderer(metrics)
+            root = ET.fromstring(svg)
+            self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
 
     def test_update_readme_section_replaces_only_marked_block(self) -> None:
         original = (

@@ -1,0 +1,61 @@
+name: Update GitHub Profile
+
+on:
+  schedule:
+    # Sync every 6 hours (UTC)
+    - cron: "0 */6 * * *"
+  push:
+    branches:
+      - master
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  update-profile:
+    runs-on: ubuntu-latest
+    # Skip bot-generated sync commits to prevent recursive triggers
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate contribution snake SVGs
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/github-snake.svg
+            assets/github-snake-dark.svg?palette=github-dark
+
+      - name: Sync profile metadata & daily commit status
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_PROFILE_TOKEN: ${{ secrets.GH_PROFILE_TOKEN }}
+          PROFILE_TZ_OFFSET: "8"
+        run: |
+          python3 scripts/update_profile.py \
+            --username "${{ github.repository_owner }}" \
+            --readme README.md \
+            --svg-out assets/daily-status.svg \
+            --update-readme
+
+      - name: Commit and push updated profile assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/daily-status.svg assets/github-snake.svg assets/github-snake-dark.svg
+          if git diff --cached --quiet; then
+            echo "No profile changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: sync GitHub profile and daily commit status [skip ci]"
+          git pull --rebase
+          git push

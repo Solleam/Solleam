@@ -40,24 +40,23 @@
 <!-- PROFILE_STATUS:START -->
 > **Synced Profile**: Be yourself, everyone else is already taken.
 >
-> 📍 NYC · 🏢 Qamaho
+> 📍 NYC · 🏢 Qamaho · 🌐 [https://solleam.com](https://solleam.com)
 
 | 📅 今日状态 (`Today`) | 🔥 当前连击 (`Streak`) | 📊 近 7 天提交 (`7d`) | 🗓️ 近 30 天提交 (`30d`) | ⭐ 累计获星 (`Stars`) |
 |:---:|:---:|:---:|:---:|:---:|
-| 🌙 Standby Today (**0** commits) | **1** 天 (最长 1 天) | **4** commits | **5** commits | **1** ★ |
+| 🌙 Standby Today (**0** commits) | **0** 天 (最长 1 天) | **3** commits | **4** commits | **1** ★ |
 
 <details>
 <summary><b>🚀 最近活跃仓库（点击展开自动同步列表）</b></summary>
 
 | Repository | Language | Stars | Last Pushed | Description |
 |:---|:---:|:---:|:---:|:---|
-| [Solleam](https://github.com/Solleam/Solleam) | `Python` | ⭐ 0 | `2026-12-08` | No description |
-| [chrome-plug-in](https://github.com/Solleam/chrome-plug-in) | `—` | ⭐ 0 | `2026-12-06` | No description |
+| [Solleam](https://github.com/Solleam/Solleam) | `Python` | ⭐ 0 | `2026-12-09` | No description |
 | [SwitchHostsConfig](https://github.com/Solleam/SwitchHostsConfig) | `—` | ⭐ 1 | `2026-05-28` | 屏蔽macOS系统更新的SwitchHosts配置 |
 
 </details>
 
-<sub>⏱️ Auto-synced at `2026-12-09 11:11 UTC+8` via GitHub Actions</sub>
+<sub>⏱️ Auto-synced at `2026-12-10 03:55 UTC+8` via GitHub Actions</sub>
 <!-- PROFILE_STATUS:END -->
 
 ---

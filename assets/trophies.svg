@@ -19,7 +19,7 @@
       <line x1="56" y1="69" x2="73" y2="69" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
       <rect x="46" y="77" width="37" height="18" rx="9" fill="#172036" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1"/>
       <text x="64.5" y="90" text-anchor="middle" font-size="10.5" font-weight="800" fill="#38bdf8">B</text>
-      <text x="64.5" y="110" text-anchor="middle" font-size="11" fill="#94a3b8">19</text>
+      <text x="64.5" y="110" text-anchor="middle" font-size="11" fill="#94a3b8">18</text>
     </g>
     <g transform="translate(161, 18)">
       <rect width="129" height="119" rx="12" fill="#0f1526" stroke="#24314d" stroke-width="1"/>
@@ -45,7 +45,7 @@
       <line x1="56" y1="69" x2="73" y2="69" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
       <rect x="46" y="77" width="37" height="18" rx="9" fill="#172036" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1"/>
       <text x="64.5" y="90" text-anchor="middle" font-size="10.5" font-weight="800" fill="#38bdf8">B</text>
-      <text x="64.5" y="110" text-anchor="middle" font-size="11" fill="#94a3b8">3</text>
+      <text x="64.5" y="110" text-anchor="middle" font-size="11" fill="#94a3b8">2</text>
     </g>
     <g transform="translate(443, 18)">
       <rect width="129" height="119" rx="12" fill="#0f1526" stroke="#24314d" stroke-width="1"/>

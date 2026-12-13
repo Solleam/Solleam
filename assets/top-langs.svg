@@ -11,14 +11,23 @@
   <rect x="1" y="1" width="428" height="193" rx="14" fill="url(#langBg)" stroke="#24314d" stroke-width="1.5"/>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
     <text x="24" y="34" font-size="15.5" font-weight="700" fill="#00f5d4">Most Used Languages</text>
-    <text x="406" y="34" text-anchor="end" font-size="11" fill="#7d8da6">2 public repos</text>
+    <text x="406" y="34" text-anchor="end" font-size="11" fill="#7d8da6">3 public repos</text>
     <g transform="translate(24, 54)" clip-path="url(#topLangBarClip)">
       <rect x="0" y="0" width="382" height="11" fill="#1e293b"/>
-      <rect x="0.0" y="0" width="382.0" height="11" fill="#3572A5"/>
+      <rect x="0.0" y="0" width="121.1" height="11" fill="#f1e05a"/><rect x="121.1" y="0" width="98.2" height="11" fill="#e34c26"/><rect x="219.3" y="0" width="84.0" height="11" fill="#663399"/><rect x="303.3" y="0" width="78.7" height="11" fill="#3572A5"/>
     </g>
     
-    <circle cx="28" cy="91" r="4.5" fill="#3572A5"/>
-    <text x="39" y="95" font-size="12" fill="#e2e8f0">Python</text>
-    <text x="200" y="95" text-anchor="end" font-size="11.5" fill="#7d8da6">100.0%</text>
+    <circle cx="28" cy="91" r="4.5" fill="#f1e05a"/>
+    <text x="39" y="95" font-size="12" fill="#e2e8f0">JavaScript</text>
+    <text x="200" y="95" text-anchor="end" font-size="11.5" fill="#7d8da6">31.7%</text>
+    <circle cx="223" cy="91" r="4.5" fill="#e34c26"/>
+    <text x="234" y="95" font-size="12" fill="#e2e8f0">HTML</text>
+    <text x="395" y="95" text-anchor="end" font-size="11.5" fill="#7d8da6">25.7%</text>
+    <circle cx="28" cy="115" r="4.5" fill="#663399"/>
+    <text x="39" y="119" font-size="12" fill="#e2e8f0">CSS</text>
+    <text x="200" y="119" text-anchor="end" font-size="11.5" fill="#7d8da6">22.0%</text>
+    <circle cx="223" cy="115" r="4.5" fill="#3572A5"/>
+    <text x="234" y="119" font-size="12" fill="#e2e8f0">Python</text>
+    <text x="395" y="119" text-anchor="end" font-size="11.5" fill="#7d8da6">20.6%</text>
   </g>
 </svg>

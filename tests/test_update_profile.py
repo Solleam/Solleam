@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import sys
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -101,6 +102,29 @@ class UpdateProfileTests(unittest.TestCase):
         self.assertIn("## Footer", updated)
         self.assertIn("new synced content", updated)
         self.assertNotIn("old stuff", updated)
+
+    def test_main_skips_readme_when_markers_absent(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            readme = tmp / "README.md"
+            readme.write_text("# Simple Profile\n", encoding="utf-8")
+            svg_out = tmp / "daily-status.svg"
+
+            rc = up.main(
+                [
+                    "--username",
+                    "Solleam",
+                    "--readme",
+                    str(readme),
+                    "--svg-out",
+                    str(svg_out),
+                    "--seed-only",
+                    "--update-readme",
+                ]
+            )
+            self.assertEqual(rc, 0)
+            self.assertEqual(readme.read_text(encoding="utf-8"), "# Simple Profile\n")
+            self.assertTrue(svg_out.exists())
 
 
 if __name__ == "__main__":

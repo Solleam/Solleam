@@ -715,10 +715,13 @@ def main(argv: list[str] | None = None) -> int:
     if args.update_readme:
         readme_path = Path(args.readme)
         readme_text = readme_path.read_text(encoding="utf-8")
-        new_block = render_profile_markdown(metrics)
-        updated = update_readme_section(readme_text, new_block)
-        readme_path.write_text(updated, encoding="utf-8")
-        print(f"Updated {readme_path}")
+        if START_MARKER in readme_text and END_MARKER in readme_text:
+            new_block = render_profile_markdown(metrics)
+            updated = update_readme_section(readme_text, new_block)
+            readme_path.write_text(updated, encoding="utf-8")
+            print(f"Updated {readme_path}")
+        else:
+            print(f"Skipping {readme_path} update (profile status markers not present)")
 
     return 0
 

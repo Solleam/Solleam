@@ -7,9 +7,7 @@
 
 ---
 
-## ⚡ 实时状态看板 · Live Daily Commit & Profile Sync
-
-> 由仓库内 **GitHub Actions** 定时自动拉取 GitHub Profile 资料、今日提交数、连续打卡天数、14 天提交脉冲与活跃仓库，实时生成动态 SVG 看板并同步更新下方状态。
+## ⚡ Live Daily Commit & Profile Sync
 
 <div align="center">
   <img src="./assets/daily-status.svg" width="100%" alt="Solleam Daily GitHub Status" />
@@ -17,32 +15,9 @@
 
 <br />
 
-<!-- PROFILE_STATUS:START -->
-> **Synced Profile**: Be yourself, everyone else is already taken.
->
-> 📍 NYC · 🏢 Qamaho · 🌐 [https://solleam.com](https://solleam.com)
-
-| 📅 今日状态 (`Today`) | 🔥 当前连击 (`Streak`) | 📊 近 7 天提交 (`7d`) | 🗓️ 近 30 天提交 (`30d`) | ⭐ 累计获星 (`Stars`) |
-|:---:|:---:|:---:|:---:|:---:|
-| 🟢 Active Today (**4** commits) | **3** 天 (最长 3 天) | **25** commits | **33** commits | **2** ★ |
-
-<details>
-<summary><b>🚀 最近活跃仓库（点击展开自动同步列表）</b></summary>
-
-| Repository | Language | Stars | Last Pushed | Description |
-|:---|:---:|:---:|:---:|:---|
-| [Solleam](https://github.com/Solleam/Solleam) | `Python` | ⭐ 0 | `2026-12-15` | No description |
-| [AirWall](https://github.com/Solleam/AirWall) | `JavaScript` | ⭐ 1 | `2026-12-15` | No description |
-| [SwitchHostsConfig](https://github.com/Solleam/SwitchHostsConfig) | `—` | ⭐ 1 | `2026-05-28` | 屏蔽macOS系统更新的SwitchHosts配置 |
-
-</details>
-
-<sub>⏱️ Auto-synced at `2026-12-15 15:03 UTC+8` via GitHub Actions</sub>
-<!-- PROFILE_STATUS:END -->
-
 ---
 
-## 🐍 贡献图贪吃蛇 · Contribution Snake
+## 🐍 Contribution Snake
 
 <div align="center">
   <picture>

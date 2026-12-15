@@ -86,16 +86,9 @@ class UpdateProfileTests(unittest.TestCase):
         self.assertEqual(metrics["top_langs"][0]["pct"], 75.0)
         self.assertEqual(len(metrics["last_31_days"]), 31)
 
-        for renderer in (
-            up.render_daily_status_svg,
-            up.render_github_stats_svg,
-            up.render_top_langs_svg,
-            up.render_activity_graph_svg,
-            up.render_trophies_svg,
-        ):
-            svg = renderer(metrics)
-            root = ET.fromstring(svg)
-            self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
+        svg = up.render_daily_status_svg(metrics)
+        root = ET.fromstring(svg)
+        self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
 
     def test_update_readme_section_replaces_only_marked_block(self) -> None:
         original = (

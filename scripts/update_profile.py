@@ -271,35 +271,6 @@ def compute_streaks(
     return current, longest
 
 
-def compute_rank(
-    *,
-    commits: int,
-    prs: int,
-    issues: int,
-    stars: int,
-    followers: int,
-) -> tuple[str, float]:
-    """Compute a clean GitHub rank grade and ring fill ratio [0.2, 0.96]."""
-    score = (
-        min(commits, 2000) * 0.4
-        + min(prs, 200) * 3.0
-        + min(issues, 200) * 1.5
-        + min(stars, 500) * 2.0
-        + min(followers, 500) * 1.2
-    )
-    if score >= 1200:
-        return "S+", 0.96
-    if score >= 700:
-        return "S", 0.88
-    if score >= 350:
-        return "A+", 0.78
-    if score >= 150:
-        return "A", 0.68
-    if score >= 50:
-        return "B+", 0.54
-    return "B", 0.42
-
-
 def compute_metrics(user: dict[str, Any], now_local: dt.datetime) -> dict[str, Any]:
     """Compute profile, streak, daily commit, repo, and language metrics."""
     days = flatten_calendar_days(user)
@@ -379,13 +350,6 @@ def compute_metrics(user: dict[str, Any], now_local: dt.datetime) -> dict[str, A
         user.get("repositoriesContributedTo", {}).get("totalCount", len(repos))
     )
     public_repos = int(user.get("repositories", {}).get("totalCount", len(repos)))
-    rank_grade, rank_ratio = compute_rank(
-        commits=calendar_total,
-        prs=total_prs,
-        issues=total_issues,
-        stars=total_stars,
-        followers=followers,
-    )
 
     return {
         "login": user.get("login") or "Solleam",
@@ -402,8 +366,6 @@ def compute_metrics(user: dict[str, Any], now_local: dt.datetime) -> dict[str, A
         "total_prs": total_prs,
         "total_issues": total_issues,
         "total_stars": total_stars,
-        "rank_grade": rank_grade,
-        "rank_ratio": rank_ratio,
         "today_date": today_str,
         "today_commits": today_commits,
         "last_7_commits": last_7_commits,
@@ -602,271 +564,6 @@ def render_daily_status_svg(metrics: dict[str, Any]) -> str:
 """
 
 
-def render_github_stats_svg(metrics: dict[str, Any]) -> str:
-    """Render a self-hosted GitHub Stats card (430x195)."""
-    login = _esc(metrics["login"])
-    rows = [
-        ("Total Stars Earned", str(metrics["total_stars"]), "#ffbe0b"),
-        ("Total Commits (1y)", str(metrics["year_contributions"]), "#00f5d4"),
-        ("Total PRs", str(metrics["total_prs"]), "#c77dff"),
-        ("Total Issues", str(metrics["total_issues"]), "#ff6b6b"),
-        ("Contributed Repos", str(metrics["contributed_repos"]), "#39d353"),
-    ]
-
-    row_parts = []
-    for idx, (label, val, color) in enumerate(rows):
-        y = 66 + idx * 25
-        row_parts.append(
-            f"""
-    <circle cx="30" cy="{y - 4}" r="3.5" fill="{color}"/>
-    <text x="44" y="{y}" font-size="12.5" font-weight="500" fill="#cbd5e1">{_esc(label)}:</text>
-    <text x="255" y="{y}" text-anchor="end" font-size="13" font-weight="700" fill="#f8fafc">{_esc(val)}</text>"""
-        )
-
-    radius = 38.0
-    circumference = 2 * 3.14159265 * radius
-    dash = circumference * float(metrics["rank_ratio"])
-
-    return f"""<svg width="430" height="195" viewBox="0 0 430 195" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{login} GitHub Stats">
-  <defs>
-    <linearGradient id="statsBg" x1="0" y1="0" x2="430" y2="195" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0b101d"/>
-      <stop offset="100%" stop-color="#151b31"/>
-    </linearGradient>
-    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#00f5d4"/>
-      <stop offset="100%" stop-color="#c77dff"/>
-    </linearGradient>
-  </defs>
-  <rect x="1" y="1" width="428" height="193" rx="14" fill="url(#statsBg)" stroke="#24314d" stroke-width="1.5"/>
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="24" y="34" font-size="15.5" font-weight="700" fill="#00f5d4">{login}&apos;s GitHub Stats</text>
-    <line x1="24" y1="44" x2="406" y2="44" stroke="#1e293b" stroke-width="1"/>
-    {"".join(row_parts)}
-    <g transform="translate(344, 114)">
-      <circle cx="0" cy="0" r="{radius}" stroke="#1e293b" stroke-width="7" fill="#0d1322"/>
-      <circle cx="0" cy="0" r="{radius}" stroke="url(#ringGrad)" stroke-width="7" stroke-linecap="round"
-        stroke-dasharray="{dash:.1f} {circumference:.1f}" transform="rotate(-90)" fill="none"/>
-      <text x="0" y="7" text-anchor="middle" font-size="22" font-weight="800" fill="#f8fafc">{_esc(metrics['rank_grade'])}</text>
-      <text x="0" y="54" text-anchor="middle" font-size="10" fill="#64748b">RANK</text>
-    </g>
-  </g>
-</svg>
-"""
-
-
-def render_top_langs_svg(metrics: dict[str, Any]) -> str:
-    """Render a self-hosted Top Languages card (430x195)."""
-    langs = metrics["top_langs"][:8]
-    if not langs:
-        langs = [{"name": "Markdown", "color": "#00f5d4", "size": 1, "pct": 100.0}]
-
-    bar_parts = []
-    legend_parts = []
-    cursor_x = 0.0
-    bar_w = 382.0
-    total_pct = sum(item["pct"] for item in langs) or 100.0
-    for idx, item in enumerate(langs):
-        seg_w = (item["pct"] / total_pct) * bar_w
-        if idx == len(langs) - 1:
-            seg_w = max(0.0, bar_w - cursor_x)
-        bar_parts.append(
-            f'<rect x="{cursor_x:.1f}" y="0" width="{seg_w:.1f}" height="11" fill="{_esc(item["color"])}"/>'
-        )
-        cursor_x += seg_w
-
-        col = idx % 2
-        row = idx // 2
-        lx = 28 + col * 195
-        ly = 95 + row * 24
-        legend_parts.append(
-            f"""
-    <circle cx="{lx}" cy="{ly - 4}" r="4.5" fill="{_esc(item['color'])}"/>
-    <text x="{lx + 11}" y="{ly}" font-size="12" fill="#e2e8f0">{_esc(_truncate(item['name'], 14))}</text>
-    <text x="{lx + 172}" y="{ly}" text-anchor="end" font-size="11.5" fill="#7d8da6">{item['pct']}%</text>"""
-        )
-
-    return f"""<svg width="430" height="195" viewBox="0 0 430 195" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Most Used Languages">
-  <defs>
-    <linearGradient id="langBg" x1="0" y1="0" x2="430" y2="195" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0b101d"/>
-      <stop offset="100%" stop-color="#151b31"/>
-    </linearGradient>
-    <clipPath id="topLangBarClip">
-      <rect x="0" y="0" width="382" height="11" rx="5.5"/>
-    </clipPath>
-  </defs>
-  <rect x="1" y="1" width="428" height="193" rx="14" fill="url(#langBg)" stroke="#24314d" stroke-width="1.5"/>
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="24" y="34" font-size="15.5" font-weight="700" fill="#00f5d4">Most Used Languages</text>
-    <text x="406" y="34" text-anchor="end" font-size="11" fill="#7d8da6">{metrics['public_repos']} public repos</text>
-    <g transform="translate(24, 54)" clip-path="url(#topLangBarClip)">
-      <rect x="0" y="0" width="382" height="11" fill="#1e293b"/>
-      {"".join(bar_parts)}
-    </g>
-    {"".join(legend_parts)}
-  </g>
-</svg>
-"""
-
-
-def render_activity_graph_svg(metrics: dict[str, Any]) -> str:
-    """Render a self-hosted 31-day daily contribution curve (880x260)."""
-    days_31 = metrics["last_31_days"]
-    total_31 = sum(c for _, c in days_31)
-    peak_31 = max((c for _, c in days_31), default=0)
-    y_max = max(peak_31, 4)
-
-    left_x = 58.0
-    right_x = 846.0
-    top_y = 66.0
-    bottom_y = 212.0
-    plot_w = right_x - left_x
-    plot_h = bottom_y - top_y
-
-    grid_parts = []
-    for step in range(5):
-        ratio = step / 4
-        gy = bottom_y - ratio * plot_h
-        val = round(ratio * y_max)
-        grid_parts.append(
-            f"""
-    <line x1="{left_x}" y1="{gy:.1f}" x2="{right_x}" y2="{gy:.1f}" stroke="#1e293b" stroke-dasharray="4 4" stroke-width="1"/>
-    <text x="{left_x - 10}" y="{gy + 4:.1f}" text-anchor="end" font-size="10.5" fill="#64748b">{val}</text>"""
-        )
-
-    points: list[tuple[float, float, str, int]] = []
-    n = max(len(days_31) - 1, 1)
-    for idx, (date_str, count) in enumerate(days_31):
-        px = left_x + (idx / n) * plot_w
-        py = bottom_y - (count / y_max) * plot_h
-        points.append((px, py, date_str, count))
-
-    line_coords = " ".join(f"{px:.1f},{py:.1f}" for px, py, _, _ in points)
-    area_coords = (
-        f"{left_x:.1f},{bottom_y:.1f} "
-        + line_coords
-        + f" {right_x:.1f},{bottom_y:.1f}"
-    )
-
-    dot_parts = []
-    x_label_parts = []
-    for idx, (px, py, date_str, count) in enumerate(points):
-        is_last = idx == len(points) - 1
-        is_peak = count == peak_31 and peak_31 > 0
-        if is_last:
-            dot_parts.append(
-                f'<circle cx="{px:.1f}" cy="{py:.1f}" r="5" fill="#00f5d4" stroke="#0b101d" stroke-width="2"/>'
-            )
-        elif is_peak:
-            dot_parts.append(
-                f'<circle cx="{px:.1f}" cy="{py:.1f}" r="4.5" fill="#ff9e64" stroke="#0b101d" stroke-width="1.5"/>'
-            )
-        elif count > 0:
-            dot_parts.append(
-                f'<circle cx="{px:.1f}" cy="{py:.1f}" r="3.2" fill="#c77dff" stroke="#0b101d" stroke-width="1.2"/>'
-            )
-        else:
-            dot_parts.append(
-                f'<circle cx="{px:.1f}" cy="{py:.1f}" r="2.2" fill="#334155"/>'
-            )
-
-        if idx % 5 == 0 or is_last:
-            x_label_parts.append(
-                f'<text x="{px:.1f}" y="234" text-anchor="middle" font-size="10" fill="{"#00f5d4" if is_last else "#64748b"}">{_esc(date_str[5:].replace("-", "/"))}</text>'
-            )
-
-    return f"""<svg width="880" height="260" viewBox="0 0 880 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="31-Day Contribution Activity Graph">
-  <defs>
-    <linearGradient id="actBg" x1="0" y1="0" x2="880" y2="260" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0b101d"/>
-      <stop offset="100%" stop-color="#141930"/>
-    </linearGradient>
-    <linearGradient id="areaGrad" x1="0" y1="66" x2="0" y2="212" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#7b2cbf" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#00f5d4" stop-opacity="0.02"/>
-    </linearGradient>
-    <linearGradient id="strokeGrad" x1="58" y1="0" x2="846" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#7b2cbf"/>
-      <stop offset="50%" stop-color="#c77dff"/>
-      <stop offset="100%" stop-color="#00f5d4"/>
-    </linearGradient>
-  </defs>
-  <rect x="1" y="1" width="878" height="258" rx="16" fill="url(#actBg)" stroke="#24314d" stroke-width="1.5"/>
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="28" y="34" font-size="15.5" font-weight="700" fill="#00f5d4">{_esc(metrics['login'])}&apos;s 31-Day Contribution Activity</text>
-    <text x="846" y="34" text-anchor="end" font-size="11.5" fill="#94a3b8">31d Total: <tspan font-weight="700" fill="#f8fafc">{total_31}</tspan> · Peak: <tspan font-weight="700" fill="#ff9e64">{peak_31}/day</tspan></text>
-    {"".join(grid_parts)}
-    <polygon points="{area_coords}" fill="url(#areaGrad)"/>
-    <polyline points="{line_coords}" fill="none" stroke="url(#strokeGrad)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-    {"".join(dot_parts)}
-    {"".join(x_label_parts)}
-  </g>
-</svg>
-"""
-
-
-def _tier_for_value(value: int, thresholds: tuple[int, int, int, int]) -> tuple[str, str]:
-    """Return (rank_label, accent_color) based on ascending thresholds."""
-    t_b, t_a, t_s, t_ss = thresholds
-    if value >= t_ss:
-        return "SS", "#ffbe0b"
-    if value >= t_s:
-        return "S", "#00f5d4"
-    if value >= t_a:
-        return "A", "#c77dff"
-    if value >= t_b:
-        return "B", "#38bdf8"
-    return "C", "#64748b"
-
-
-def render_trophies_svg(metrics: dict[str, Any]) -> str:
-    """Render a self-hosted GitHub achievement trophy row (880x155)."""
-    items = [
-        ("Commits", f"{metrics['year_contributions']}", metrics["year_contributions"], (10, 50, 200, 800)),
-        ("Streak", f"{metrics['longest_streak']}d", metrics["longest_streak"], (2, 7, 30, 100)),
-        ("Repos", f"{metrics['public_repos']}", metrics["public_repos"], (2, 8, 20, 40)),
-        ("Stars", f"{metrics['total_stars']}", metrics["total_stars"], (5, 25, 100, 500)),
-        ("Followers", f"{metrics['followers']}", metrics["followers"], (5, 25, 100, 300)),
-        ("Pull Reqs", f"{metrics['total_prs']}", metrics["total_prs"], (2, 10, 40, 120)),
-    ]
-
-    card_parts = []
-    for idx, (title, val_text, raw_val, thresholds) in enumerate(items):
-        cx = 20 + idx * 141
-        tier, color = _tier_for_value(int(raw_val), thresholds)
-        card_parts.append(
-            f"""
-    <g transform="translate({cx}, 18)">
-      <rect width="129" height="119" rx="12" fill="#0f1526" stroke="#24314d" stroke-width="1"/>
-      <rect x="0" y="0" width="129" height="4" rx="2" fill="{color}"/>
-      <text x="64.5" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e2e8f0">{_esc(title)}</text>
-      <!-- Trophy Cup Icon -->
-      <path d="M51 37 H78 V48 C78 55 72 60 64.5 60 C57 60 51 55 51 48 Z" fill="none" stroke="{color}" stroke-width="2.2"/>
-      <path d="M51 40 H45 C45 48 48 51 51 51 M78 40 H84 C84 48 81 51 78 51" fill="none" stroke="{color}" stroke-width="2"/>
-      <line x1="64.5" y1="60" x2="64.5" y2="69" stroke="{color}" stroke-width="2.2"/>
-      <line x1="56" y1="69" x2="73" y2="69" stroke="{color}" stroke-width="2.2" stroke-linecap="round"/>
-      <rect x="46" y="77" width="37" height="18" rx="9" fill="#172036" stroke="{color}" stroke-opacity="0.7" stroke-width="1"/>
-      <text x="64.5" y="90" text-anchor="middle" font-size="10.5" font-weight="800" fill="{color}">{tier}</text>
-      <text x="64.5" y="110" text-anchor="middle" font-size="11" fill="#94a3b8">{_esc(val_text)}</text>
-    </g>"""
-        )
-
-    return f"""<svg width="880" height="155" viewBox="0 0 880 155" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub Trophies">
-  <defs>
-    <linearGradient id="trophyBg" x1="0" y1="0" x2="880" y2="155" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0b101d"/>
-      <stop offset="100%" stop-color="#141930"/>
-    </linearGradient>
-  </defs>
-  <rect x="1" y="1" width="878" height="153" rx="16" fill="url(#trophyBg)" stroke="#24314d" stroke-width="1.5"/>
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-    {"".join(card_parts)}
-  </g>
-</svg>
-"""
-
-
 def render_profile_markdown(metrics: dict[str, Any]) -> str:
     """Render the dynamic markdown block synced with GitHub profile & recent repos."""
     status_emoji = "🟢 Active Today" if metrics["today_commits"] > 0 else "🌙 Standby Today"
@@ -1010,10 +707,6 @@ def main(argv: list[str] | None = None) -> int:
 
     outputs = {
         svg_path: render_daily_status_svg(metrics),
-        assets_dir / "github-stats.svg": render_github_stats_svg(metrics),
-        assets_dir / "top-langs.svg": render_top_langs_svg(metrics),
-        assets_dir / "activity-graph.svg": render_activity_graph_svg(metrics),
-        assets_dir / "trophies.svg": render_trophies_svg(metrics),
     }
     for out_path, content in outputs.items():
         out_path.write_text(content, encoding="utf-8")

@@ -1,28 +1,8 @@
 <div align="center">
-
-<!-- Animated Cyber Wave Header -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b101d,45:302b63,100:00b4d8&height=210&section=header&text=Solleam&fontSize=68&fontColor=00f5d4&animation=twinkling&fontAlignY=38&desc=Code%20%E2%80%A2%20Create%20%E2%80%A2%20Evolve%20%E2%80%A2%20Keep%20Shipping&descAlignY=62&descSize=19&descColor=e2e8f0" width="100%" alt="Solleam Header" />
-
 <!-- Typing Animation -->
 <a href="https://github.com/Solleam">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=1000&color=00F5D4&center=true&vCenter=true&width=760&height=46&lines=Hi+there%2C+I%27m+Solleam+%F0%9F%91%8B;Crafting+clean+code+%26+building+cool+ideas+%F0%9F%9A%80;Daily+commits+synced+automatically+via+GitHub+Actions+%E2%9A%A1" alt="Typing SVG" />
 </a>
-
-<br />
-
-<!-- Dynamic Profile Badges -->
-<p align="center">
-  <a href="https://github.com/Solleam">
-    <img src="https://komarev.com/ghpvc/?username=Solleam&label=PROFILE+VIEWS&color=7b2cbf&style=for-the-badge" alt="Profile Views" />
-  </a>
-  <a href="https://github.com/Solleam?tab=followers">
-    <img src="https://img.shields.io/github/followers/Solleam?label=FOLLOWERS&style=for-the-badge&color=00b4d8&logo=github&logoColor=white" alt="GitHub Followers" />
-  </a>
-  <a href="https://github.com/Solleam/Solleam/actions/workflows/update-profile.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/Solleam/Solleam/update-profile.yml?branch=master&label=PROFILE+SYNC&style=for-the-badge&logo=githubactions&logoColor=white&color=00f5d4" alt="Profile Sync Status" />
-  </a>
-</p>
-
 </div>
 
 ---
@@ -62,28 +42,6 @@
 
 ---
 
-## 📊 GitHub 数据全景 · Stats & Daily Streak
-
-<div align="center">
-  <p>
-    <img width="49%" src="./assets/github-stats.svg" alt="Solleam GitHub Stats" />
-    <img width="49%" src="./assets/top-langs.svg" alt="Solleam Top Languages" />
-  </p>
-  <p>
-    <img height="185" src="https://streak-stats.demolab.com/?user=Solleam&theme=tokyonight&hide_border=true&background=0B101D&stroke=24314D&ring=00F5D4&fire=FF6B6B&currStreakLabel=00F5D4&sideLabels=E2E8F0&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=7D8DA6" alt="Solleam GitHub Streak" />
-  </p>
-</div>
-
----
-
-## 📈 每日提交曲线 · 31-Day Contribution Activity
-
-<div align="center">
-  <img width="100%" src="./assets/activity-graph.svg" alt="Solleam Daily Commit Graph" />
-</div>
-
----
-
 ## 🐍 贡献图贪吃蛇 · Contribution Snake
 
 <div align="center">
@@ -94,36 +52,7 @@
   </picture>
 </div>
 
----
-
-## 🏆 成就奖杯 · GitHub Trophies
-
 <div align="center">
-  <img width="100%" src="./assets/trophies.svg" alt="Solleam GitHub Trophies" />
-</div>
-
----
-
-## 🛠️ 技术栈 · Tech Stack
-
-<!-- Tip: 你可以随时增删 `i=` 参数里的图标 ID，完整列表见 https://skillicons.dev -->
-<div align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=ts,js,react,vue,nextjs,nodejs,python,go,docker,git,githubactions,linux,vscode&perline=7" alt="Tech Stack" />
-  </a>
-</div>
-
----
-
-<div align="center">
-
-### 📫 Let's Connect
-
-<a href="https://github.com/Solleam">
-  <img src="https://img.shields.io/badge/GitHub-Solleam-0b101d?style=for-the-badge&logo=github&logoColor=00f5d4" alt="GitHub" />
-</a>
-
-<br /><br />
 
 <!-- Animated Cyber Wave Footer -->
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:00b4d8,55:302b63,100:0b101d&height=120&section=footer" width="100%" alt="Solleam Footer" />

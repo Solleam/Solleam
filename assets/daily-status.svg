@@ -42,13 +42,13 @@
       <rect x="12" y="14" width="3" height="50" rx="1.5" fill="#00f5d4"/>
       <text x="25" y="25" font-size="10" font-weight="600" letter-spacing="0.8" fill="#8b9bb4">TODAY&#x27;S COMMITS</text>
       <text x="25" y="51" font-size="23" font-weight="700" fill="#f8fafc">0</text>
-      <text x="25" y="67" font-size="10.5" fill="#7d8da6">2026-12-20</text>
+      <text x="25" y="67" font-size="10.5" fill="#7d8da6">2026-12-21</text>
     </g>
     <g transform="translate(236, 92)">
       <rect width="196" height="78" rx="12" fill="#111827" stroke="#24314d" stroke-width="1"/>
       <rect x="12" y="14" width="3" height="50" rx="1.5" fill="#39d353"/>
       <text x="25" y="25" font-size="10" font-weight="600" letter-spacing="0.8" fill="#8b9bb4">CURRENT STREAK</text>
-      <text x="25" y="51" font-size="23" font-weight="700" fill="#f8fafc">0d</text>
+      <text x="25" y="51" font-size="23" font-weight="700" fill="#f8fafc">1d</text>
       <text x="25" y="67" font-size="10.5" fill="#7d8da6">Consecutive days</text>
     </g>
     <g transform="translate(444, 92)">
@@ -62,27 +62,27 @@
       <rect width="196" height="78" rx="12" fill="#111827" stroke="#24314d" stroke-width="1"/>
       <rect x="12" y="14" width="3" height="50" rx="1.5" fill="#ff9e64"/>
       <text x="25" y="25" font-size="10" font-weight="600" letter-spacing="0.8" fill="#8b9bb4">YEAR ACTIVITY</text>
-      <text x="25" y="51" font-size="23" font-weight="700" fill="#f8fafc">66</text>
+      <text x="25" y="51" font-size="23" font-weight="700" fill="#f8fafc">67</text>
       <text x="25" y="67" font-size="10.5" fill="#7d8da6">8 followers · 2★</text>
     </g>
 
     <g transform="translate(28, 186)">
       <rect width="484" height="136" rx="12" fill="#0e1424" stroke="#24314d" stroke-width="1"/>
       <text x="16" y="22" font-size="11" font-weight="700" letter-spacing="0.7" fill="#e2e8f0">14-DAY COMMIT PULSE</text>
-      <text x="468" y="22" text-anchor="end" font-size="10.5" fill="#7d8da6">7d: 10 · 30d: 38</text>
+      <text x="468" y="22" text-anchor="end" font-size="10.5" fill="#7d8da6">7d: 10 · 30d: 39</text>
       
       <rect x="16" y="34" width="18" height="62" rx="4" fill="#0d1322"/>
-      <rect x="16" y="92" width="18" height="4" rx="4" fill="#1e293b"/>
-      
-      <text x="25" y="112" text-anchor="middle" font-size="8.5" fill="#64748b">12/07</text>
+      <rect x="16" y="77" width="18" height="19" rx="4" fill="url(#barActiveGrad)"/>
+      <text x="25" y="72" text-anchor="middle" font-size="9" font-weight="600" fill="#cbd5e1">6</text>
+      <text x="25" y="112" text-anchor="middle" font-size="8.5" fill="#64748b">12/08</text>
       <rect x="49" y="34" width="18" height="62" rx="4" fill="#0d1322"/>
-      <rect x="49" y="77" width="18" height="19" rx="4" fill="url(#barActiveGrad)"/>
-      <text x="58" y="72" text-anchor="middle" font-size="9" font-weight="600" fill="#cbd5e1">6</text>
+      <rect x="49" y="92" width="18" height="4" rx="4" fill="#1e293b"/>
+      
       
       <rect x="82" y="34" width="18" height="62" rx="4" fill="#0d1322"/>
       <rect x="82" y="92" width="18" height="4" rx="4" fill="#1e293b"/>
       
-      <text x="91" y="112" text-anchor="middle" font-size="8.5" fill="#64748b">12/09</text>
+      <text x="91" y="112" text-anchor="middle" font-size="8.5" fill="#64748b">12/10</text>
       <rect x="115" y="34" width="18" height="62" rx="4" fill="#0d1322"/>
       <rect x="115" y="92" width="18" height="4" rx="4" fill="#1e293b"/>
       
@@ -90,23 +90,23 @@
       <rect x="148" y="34" width="18" height="62" rx="4" fill="#0d1322"/>
       <rect x="148" y="92" width="18" height="4" rx="4" fill="#1e293b"/>
       
-      <text x="157" y="112" text-anchor="middle" font-size="8.5" fill="#64748b">12/11</text>
+      <text x="157" y="112" text-anchor="middle" font-size="8.5" fill="#64748b">12/12</text>
       <rect x="181" y="34" width="18" height="62" rx="4" fill="#0d1322"/>
-      <rect x="181" y="92" width="18" height="4" rx="4" fill="#1e293b"/>
-      
+      <rect x="181" y="34" width="18" height="62" rx="4" fill="url(#barActiveGrad)"/>
+      <text x="190" y="29" text-anchor="middle" font-size="9" font-weight="600" fill="#cbd5e1">20</text>
       
       <rect x="214" y="34" width="18" height="62" rx="4" fill="#0d1322"/>
-      <rect x="214" y="34" width="18" height="62" rx="4" fill="url(#barActiveGrad)"/>
-      <text x="223" y="29" text-anchor="middle" font-size="9" font-weight="600" fill="#cbd5e1">20</text>
-      <text x="223" y="112" text-anchor="middle" font-size="8.5" fill="#64748b">12/13</text>
+      <rect x="214" y="90" width="18" height="6" rx="4" fill="url(#barActiveGrad)"/>
+      <text x="223" y="85" text-anchor="middle" font-size="9" font-weight="600" fill="#cbd5e1">1</text>
+      <text x="223" y="112" text-anchor="middle" font-size="8.5" fill="#64748b">12/14</text>
       <rect x="247" y="34" width="18" height="62" rx="4" fill="#0d1322"/>
-      <rect x="247" y="90" width="18" height="6" rx="4" fill="url(#barActiveGrad)"/>
-      <text x="256" y="85" text-anchor="middle" font-size="9" font-weight="600" fill="#cbd5e1">1</text>
+      <rect x="247" y="68" width="18" height="28" rx="4" fill="url(#barActiveGrad)"/>
+      <text x="256" y="63" text-anchor="middle" font-size="9" font-weight="600" fill="#cbd5e1">9</text>
       
       <rect x="280" y="34" width="18" height="62" rx="4" fill="#0d1322"/>
-      <rect x="280" y="68" width="18" height="28" rx="4" fill="url(#barActiveGrad)"/>
-      <text x="289" y="63" text-anchor="middle" font-size="9" font-weight="600" fill="#cbd5e1">9</text>
-      <text x="289" y="112" text-anchor="middle" font-size="8.5" fill="#64748b">12/15</text>
+      <rect x="280" y="92" width="18" height="4" rx="4" fill="#1e293b"/>
+      
+      <text x="289" y="112" text-anchor="middle" font-size="8.5" fill="#64748b">12/16</text>
       <rect x="313" y="34" width="18" height="62" rx="4" fill="#0d1322"/>
       <rect x="313" y="92" width="18" height="4" rx="4" fill="#1e293b"/>
       
@@ -114,19 +114,19 @@
       <rect x="346" y="34" width="18" height="62" rx="4" fill="#0d1322"/>
       <rect x="346" y="92" width="18" height="4" rx="4" fill="#1e293b"/>
       
-      <text x="355" y="112" text-anchor="middle" font-size="8.5" fill="#64748b">12/17</text>
+      <text x="355" y="112" text-anchor="middle" font-size="8.5" fill="#64748b">12/18</text>
       <rect x="379" y="34" width="18" height="62" rx="4" fill="#0d1322"/>
       <rect x="379" y="92" width="18" height="4" rx="4" fill="#1e293b"/>
       
       
       <rect x="412" y="34" width="18" height="62" rx="4" fill="#0d1322"/>
-      <rect x="412" y="92" width="18" height="4" rx="4" fill="#1e293b"/>
-      
-      <text x="421" y="112" text-anchor="middle" font-size="8.5" fill="#64748b">12/19</text>
+      <rect x="412" y="90" width="18" height="6" rx="4" fill="url(#barActiveGrad)"/>
+      <text x="421" y="85" text-anchor="middle" font-size="9" font-weight="600" fill="#cbd5e1">1</text>
+      <text x="421" y="112" text-anchor="middle" font-size="8.5" fill="#64748b">12/20</text>
       <rect x="445" y="34" width="18" height="62" rx="4" fill="#0d1322"/>
       <rect x="445" y="92" width="18" height="4" rx="4" fill="#1e293b" stroke="#00f5d4" stroke-width="1"/>
       
-      <text x="454" y="112" text-anchor="middle" font-size="8.5" fill="#00f5d4">12/20</text>
+      <text x="454" y="112" text-anchor="middle" font-size="8.5" fill="#00f5d4">12/21</text>
     </g>
 
     <g transform="translate(528, 186)">
@@ -136,20 +136,20 @@
 
       <g transform="translate(16, 38)" clip-path="url(#langClip)">
         <rect x="0" y="0" width="272" height="10" fill="#1e293b"/>
-        <rect x="0.0" y="0" width="102.8" height="10" fill="#f1e05a"/><rect x="102.8" y="0" width="66.1" height="10" fill="#e34c26"/><rect x="168.9" y="0" width="64.7" height="10" fill="#663399"/><rect x="233.6" y="0" width="38.4" height="10" fill="#3572A5"/>
+        <rect x="0.0" y="0" width="101.2" height="10" fill="#f1e05a"/><rect x="101.2" y="0" width="69.1" height="10" fill="#e34c26"/><rect x="170.3" y="0" width="63.9" height="10" fill="#663399"/><rect x="234.2" y="0" width="37.8" height="10" fill="#3572A5"/>
       </g>
 
       
       <circle cx="16" cy="70" r="4" fill="#f1e05a"/>
-      <text x="26" y="74" font-size="11" fill="#cbd5e1">JavaScript <tspan fill="#64748b">37.8%</tspan></text>
+      <text x="26" y="74" font-size="11" fill="#cbd5e1">JavaScript <tspan fill="#64748b">37.2%</tspan></text>
       <circle cx="156" cy="70" r="4" fill="#e34c26"/>
-      <text x="166" y="74" font-size="11" fill="#cbd5e1">HTML <tspan fill="#64748b">24.3%</tspan></text>
+      <text x="166" y="74" font-size="11" fill="#cbd5e1">HTML <tspan fill="#64748b">25.4%</tspan></text>
       <circle cx="16" cy="92" r="4" fill="#663399"/>
-      <text x="26" y="96" font-size="11" fill="#cbd5e1">CSS <tspan fill="#64748b">23.8%</tspan></text>
+      <text x="26" y="96" font-size="11" fill="#cbd5e1">CSS <tspan fill="#64748b">23.5%</tspan></text>
       <circle cx="156" cy="92" r="4" fill="#3572A5"/>
-      <text x="166" y="96" font-size="11" fill="#cbd5e1">Python <tspan fill="#64748b">14.1%</tspan></text>
+      <text x="166" y="96" font-size="11" fill="#cbd5e1">Python <tspan fill="#64748b">13.9%</tspan></text>
 
-      <text x="16" y="122" font-size="10" fill="#64748b">Last synced: 2026-12-20 19:36 UTC+8</text>
+      <text x="16" y="122" font-size="10" fill="#64748b">Last synced: 2026-12-21 00:47 UTC+8</text>
     </g>
   </g>
 </svg>
